@@ -1,57 +1,69 @@
 # Codex GDD Navigation
 
-This repo is the Infinite Worlds GDD source repository. Use this file first so Codex can work from a compact map before opening the full source set.
+This repository contains both the preserved Infinite Worlds design source and the curated GDD used to inform implementation.
 
-## Fast Path
+## Fast Path For Curated Design Work
 
-1. Read `README.md` for repo purpose.
-2. Read `docs/GDD_STANDARDS.md` for naming, numbering, and curation rules.
-3. Read `docs/GDD_TARGET_STRUCTURE.md` before reorganizing content.
-4. Use `docs/index/GDD_SOURCE_INDEX.md` for broad keyword discovery and to find the smallest relevant source files.
-5. Use `docs/index/GDD_CONTENT_AUDIT.md` to find duplicate, incomplete, merge, removal, and target-area candidates.
-6. Open files in `docs/game_design_document/` after narrowing the question to a section or topic.
+1. Read `README.md` and `AGENTS.md`.
+2. Read `docs/curated/README.md` for authority and maturity rules.
+3. Read `docs/GDD_CURATION_WORKFLOW.md` before improving a page cluster.
+4. Read `docs/GDD_PAGE_TEMPLATE.md` before creating a curated page.
+5. Start with `docs/curated/00_design_control/game_identity_and_product_vision.md` for the proposed product baseline.
+6. Use `docs/index/GDD_SOURCE_INDEX.md` to locate the smallest relevant source cluster.
+7. Use `docs/index/GDD_CONTENT_AUDIT.md` and `docs/index/GDD_DOCUMENT_FIT_AUDIT.md` to identify stubs, overlap, broken structure, and manual-review candidates.
+8. Inspect current related contracts and runtime evidence in `F:\dev\infinite-worlds`.
+9. Update the review register after every completed curation batch.
 
-## Search Surfaces
+## Fast Path For Source Research
 
-- `docs/index/GDD_SOURCE_INDEX.md`: generated table of contents plus full-text source snapshot for keyword search.
-- `docs/index/GDD_CONTENT_AUDIT.md`: generated content audit for organization, duplication, stubs, overlap, and merge/remove review.
-- `docs/index/GDD_DOCUMENT_FIT_AUDIT.md`: generated document-fit audit for title/content review signals and parent-child link coverage.
-- `docs/index/gdd_source_index.json`: structured version of the same index for scripts and tooling.
-- `docs/index/gdd_content_audit.json`: structured content audit for scripts and future curation tooling.
-- `docs/index/gdd_document_fit_audit.json`: structured document-fit audit for scripts and future curation tooling.
-- `docs/index/gdd_filename_migration.json`: old Notion export names mapped to current sortable names.
-- `docs/curated/03_world_simulation_guide/physical_laws_gravity_and_water_systems.md`: curated bridge for physical-law simulation, gravity, localized gravity, water, waves, currents, buoyancy, and implementation surfaces.
-- `docs/curated/03_world_simulation_guide/vegetation_assets_and_ecology.md`: curated bridge for vegetation assets, plant ecology, roots, soil, sunlight, water needs, wood/fiber traits, and plant-use possibilities.
-- `docs/curated/09_appendices_reference/source_canon_world_generation_and_fantasy_ecology.md`: curated source links for natural-process world generation, ecology, evolution, procedural generation, and fantasy overlays.
-- `docs/game_design_document/`: authoritative working Markdown source set.
+1. Use `docs/index/GDD_SOURCE_INDEX.md` for broad keyword discovery.
+2. Use `docs/index/GDD_CONTENT_AUDIT.md` for duplicates, stubs, overlap, and target-area mapping.
+3. Use `docs/index/GDD_DOCUMENT_FIT_AUDIT.md` for title/content and parent-link signals.
+4. Open source pages in `docs/game_design_document/` only after narrowing the topic.
+5. Use `docs/GDD_STANDARDS.md` before renaming, renumbering, merging, splitting, or cleaning source pages.
 
-## Section Map
+## Authority Resolution
 
-- `0`: root GDD table of contents.
-- `1`: game overview, pitch, vision, player goals, influences.
-- `2`: core gameplay systems.
-- `3`: simulation and world systems.
-- `4`: magic, psionics, rituals.
-- `5`: combat, detection, stealth.
-- `6`: crafting, construction, settlement.
-- `7`: artificial intelligence, NPCs, relationships.
-- `8`: art and visual design.
-- `9`: narrative and emergent storytelling.
-- `10`: UI, UX, immersion.
-- `11`: technical implementation.
-- `12`: community and monetization.
-- `13`: accessibility and UX.
-- `14`: project management and publishing.
-- `15`: appendices and references.
-- `docs/curated/03_world_simulation_guide/`: curated world simulation material, including physical-law system bridges that connect raw GDD source to implementation contracts without rewriting raw exports.
-- `docs/curated/09_appendices_reference/`: curated appendix material, including source canons that point implementation work back to external references without rewriting raw GDD exports.
+| Question | Primary Source |
+| --- | --- |
+| What is the intended game? | Approved pages in `docs/curated/` |
+| Where did an idea come from? | `docs/game_design_document/` and generated provenance indexes |
+| How should a runtime system behave? | Curated design rule plus the owning contract in `F:\dev\infinite-worlds\docs\design\` |
+| What currently works? | Code, validators, packaged evidence, and current game-repo memory |
+| What is being built now? | `F:\dev\infinite-worlds-production` and current game-repo context |
+| What remains unresolved? | Curated-page conflict and open-decision sections |
+
+Do not silently resolve a conflict by choosing whichever file was opened first.
+
+## Curated Library
+
+| Code | Book | Folder | Purpose |
+| --- | --- | --- | --- |
+| `00` | Design Control and Product Vision | `docs/curated/00_design_control/` | Identity, pillars, audience, scope, authority, decision control. |
+| `01` | Player Handbook | `docs/curated/01_player_handbook/` | Core loop, embodied actions, onboarding, progression, comfort, accessibility. |
+| `02` | Systems Compendium | `docs/curated/02_systems_compendium/` | Combat, stealth, inventory, crafting, building, survival, magic, psionics. |
+| `03` | World and Simulation Guide | `docs/curated/03_world_simulation_guide/` | World generation, fields, weather, ecology, civilization, economy, persistence. |
+| `04` | Bestiary, NPC, and Faction Codex | `docs/curated/04_bestiary_npc_faction_codex/` | Creatures, NPC state, memory, relationships, factions, dialogue, companions. |
+| `05` | Narrative and Lore Bible | `docs/curated/05_narrative_lore_bible/` | Themes, history, mythology, quests, emergent story, player legacy. |
+| `06` | Art, Audio, UI, and UX Bible | `docs/curated/06_art_audio_ui_ux_bible/` | Visual language, audio, VFX, diegetic interface, readability, presentation. |
+| `07` | Technical, Tooling, and QA Bible | `docs/curated/07_technical_tooling_qa_bible/` | Design constraints that affect architecture, data, networking, diagnostics, performance, and QA. |
+| `08` | Production, Community, and Publishing Plan | `docs/curated/08_production_community_publishing/` | Roadmap framing, publishing, community, funding, localization, production risks. |
+| `09` | Appendices and Reference | `docs/curated/09_appendices_reference/` | Glossary, formulas, tables, source canons, diagrams, and reference material. |
+
+Folders may be created as their first real curated page is approved. Do not create empty directory scaffolding solely for appearance.
+
+## Current First Batch
+
+- `docs/curated/00_design_control/game_identity_and_product_vision.md`
+- `docs/curated/00_design_control/page_review_register.md`
+- existing world-simulation bridge pages under `docs/curated/03_world_simulation_guide/`
+- existing source canon under `docs/curated/09_appendices_reference/`
 
 ## Working Rules
 
-- Keep source files under `docs/game_design_document/`.
-- Preserve provenance through `docs/index/gdd_filename_migration.json`.
-- Use `docs/GDD_TARGET_STRUCTURE.md` as the curated library target.
-- Do not put Unreal implementation TODOs in this repo; those belong in `F:\dev\infinite-worlds`.
-- Regenerate indexes with `.\scripts\build-gdd-index.ps1` and `.\scripts\build-gdd-content-audit.ps1` after source files change.
-- Regenerate document-fit coverage with `.\scripts\build-gdd-document-fit-audit.ps1` after source files or parent links change.
-- Use `.\scripts\codex-verify.ps1` before committing GDD repo changes.
+- Preserve source evidence; promote reconciled decisions into curated pages.
+- Use one canonical home per rule and cross-link related books.
+- Keep implementation TODOs and volatile milestone status out of the GDD repository.
+- Map implementation-relevant decisions into existing game-repo contracts and TODO lanes.
+- Regenerate source indexes and audits only when their source inputs change.
+- Run `.\scripts\codex-verify.ps1` before committing.

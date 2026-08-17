@@ -1,48 +1,61 @@
-# Infinite Worlds GDD Source
+# Infinite Worlds GDD
 
-Private source repository for the Infinite Worlds game design document exports.
+This repository preserves the full Infinite Worlds game-design source and develops a curated design library that can reliably inform the Unreal project in `F:\dev\infinite-worlds`.
 
-## Purpose
+## Working Model
 
-This repo preserves the GDD source material separately from the Unreal game repo at `F:\dev\infinite-worlds`.
+The repository has two design layers:
 
-Keep this repo focused on source provenance:
+1. `docs/game_design_document/` is the source archive. It preserves export-derived ideas, alternatives, research notes, stubs, and historical wording.
+2. `docs/curated/` is the implementation-facing GDD. It reconciles the source archive into coherent pages with explicit rules, scope, dependencies, maturity, and links to the game repository.
 
-- sortable GDD source Markdown files
-- generated indexes and a full-text search snapshot
-- source images included with the export
-- minimal scripts/docs needed to verify the source package
+The source archive is evidence, not automatically current canon. Curated pages may clarify, combine, defer, or reject source ideas without deleting the source record.
 
-Canonical implementation plans, normalized design briefs, QA specs, and Unreal project files belong in `F:\dev\infinite-worlds`.
+The Unreal repository owns implementation contracts, code, harnesses, validation, and runtime truth. The production repository owns active milestones, deliverables, and scheduling. A GDD page must not duplicate changing implementation status when it can link to the current source of truth instead.
+
+## Start Here
+
+For design work:
+
+1. Read `docs/curated/README.md`.
+2. Read `docs/GDD_CURATION_WORKFLOW.md`.
+3. Use `docs/curated/00_design_control/game_identity_and_product_vision.md` as the current product-vision baseline.
+4. Use `docs/index/GDD_SOURCE_INDEX.md` to find relevant source pages.
+5. Use `docs/index/GDD_CONTENT_AUDIT.md` and `docs/index/GDD_DOCUMENT_FIT_AUDIT.md` to identify stubs, overlap, and merge candidates.
+6. Promote a bounded source cluster into the appropriate curated book.
+7. Map implementation-relevant decisions into `F:\dev\infinite-worlds\docs\design\` and the existing TODO lane.
+
+For source verification or provenance work, start with `docs/CODEX_GDD_NAVIGATION.md`.
 
 ## Layout
 
-- `docs/game_design_document/`: authoritative GDD source files with sortable names.
-- `docs/CODEX_GDD_NAVIGATION.md`: smallest practical starting point for Codex work.
-- `docs/GDD_ORGANIZATION.md`: source surfaces, ownership rules, and desired layout.
-- `docs/GDD_RETENTION_REVIEW.md`: current keep/remove assessment for source material.
-- `docs/GDD_STANDARDS.md`: adopted GDD naming, numbering, and curation standards.
-- `docs/GDD_TARGET_STRUCTURE.md`: RPG-book-informed target structure for curated GDD material.
-- `docs/GDD_STRUCTURE_REVIEW.md`: current redundancy, numbering, and overlap findings.
-- `docs/index/GDD_SOURCE_INDEX.md`: generated section index and full-text search snapshot.
-- `docs/index/GDD_CONTENT_AUDIT.md`: generated content audit for duplication, incomplete pages, merge/remove review, and target-area mapping.
-- `docs/index/gdd_source_index.json`: structured source index for scripts/tools.
-- `docs/index/gdd_content_audit.json`: structured content audit for scripts/tools.
-- `docs/index/gdd_filename_migration.json`: old export filenames mapped to current source names.
-- `scripts/build-gdd-index.ps1`: regenerates or checks the source index.
-- `scripts/build-gdd-content-audit.ps1`: regenerates or checks the content audit.
-- `scripts/markdown_format_guard.py`: repo-kit Markdown whitespace/fence/frontmatter guard.
-- `scripts/codex-verify.ps1`: source package verification.
+- `docs/game_design_document/`: preserved, sortable source pages.
+- `docs/curated/`: coherent implementation-facing GDD library.
+- `docs/curated/README.md`: authority model, book index, and reading order.
+- `docs/GDD_CURATION_WORKFLOW.md`: repeatable page-improvement process.
+- `docs/GDD_PAGE_TEMPLATE.md`: required structure for new curated pages.
+- `docs/GDD_STANDARDS.md`: naming, numbering, content, and review standards.
+- `docs/GDD_TARGET_STRUCTURE.md`: target ten-book library.
+- `docs/CODEX_GDD_NAVIGATION.md`: low-context navigation for source and curated work.
+- `docs/index/GDD_SOURCE_INDEX.md`: generated source index and full-text snapshot.
+- `docs/index/GDD_CONTENT_AUDIT.md`: generated duplication, stub, and target-area audit.
+- `docs/index/GDD_DOCUMENT_FIT_AUDIT.md`: generated title/content and parent-link audit.
+- `scripts/`: index, audit, formatting, and verification tools.
 
-## Codex Search Workflow
+## Authority Boundaries
 
-Start with:
+- Product intent and design rules: `docs/curated/`.
+- Historical or unreviewed source material: `docs/game_design_document/`.
+- Unreal architecture and implementation contracts: `F:\dev\infinite-worlds\docs\design\`.
+- Implementation backlog: `F:\dev\infinite-worlds\docs\todo\`.
+- Active milestone and deliverable state: `F:\dev\infinite-worlds-production`.
+- Runtime behavior and evidence: the Unreal project, validators, packaged builds, and revision-linked artifacts.
 
-```powershell
-Get-Content .\docs\CODEX_GDD_NAVIGATION.md
-```
+When two layers conflict, do not silently choose one. Record the conflict in the curated page, identify the authoritative owner, and either resolve it or leave an explicit owner decision.
 
-Then use `docs/index/GDD_SOURCE_INDEX.md` for broad keyword discovery, `docs/index/GDD_CONTENT_AUDIT.md` for curation candidates, and `docs/GDD_TARGET_STRUCTURE.md` for the target curated organization.
+## Repository Visibility
+
+Repository visibility is an owner-controlled GitHub setting, not a documentation guarantee. This repository is currently public even though older project documents described it as private. Do not add secrets, unlicensed material, private attachments, or content that depends on privacy. Change repository visibility only through an explicit owner decision.
 
 ## Verification
 
@@ -52,4 +65,4 @@ Use:
 .\scripts\codex-verify.ps1
 ```
 
-The verifier checks that expected source folders/files exist, Markdown formatting follows the repo-kit guard, Markdown filenames follow the repo standard, generated indexes and audits are fresh, the legacy root `merged_gdd.txt` file is absent, and logs are written under `.codex-cache\logs\`.
+The verifier checks required paths, Markdown formatting, source filename rules, parent links, and freshness of generated source indexes and audits. Curated-only changes normally do not require regenerating source indexes because those artifacts are built from `docs/game_design_document/`.
