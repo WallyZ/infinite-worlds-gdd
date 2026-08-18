@@ -1,8 +1,6 @@
 # Curated GDD Page Template
 
-Use this template for implementation-facing pages under `docs/curated/`. Remove instructional text when creating a real page, but retain sections that materially apply.
-
-# <Page Title>
+Use this template for implementation-facing pages under `docs/curated/`. When copying it, replace this H1 with the real page title, remove instructional text, and retain every section that materially applies.
 
 ## Page Control
 
